@@ -1,7 +1,25 @@
 import pygame
+from logger import log_state
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 
 def main():
+    pygame.init()
+    # Get a new instance of a GUI window
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # The game loop
+    while True:
+        log_state()
+        # process the pygame event queue
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return
+
+        screen.fill("black")
+
+        # Call this last to refresh the screen
+        pygame.display.flip()
+
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
 
