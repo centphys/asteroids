@@ -8,7 +8,9 @@ class CircleShape(pygame.sprite.Sprite):
     def __init__(self, x: float, y: float, radius: float) -> None:
         # we will be using this later
         if hasattr(self, "containers"):
-            super().__init__(*self.containers)
+            # updatable = pygame.sprite.Group()
+            # drawable = pygame.sprite.Group()
+            super().__init__(*self.containers) # super().__init__(updatable, drawable); * is an unpacking operator
         else:
             super().__init__()
 
