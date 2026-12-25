@@ -7,6 +7,9 @@ def main():
     # Get a new instance of a GUI window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    clock = pygame.time.Clock()
+    dt = 0.0
+
     # The game loop
     while True:
         log_state()
@@ -19,6 +22,9 @@ def main():
 
         # Call this last to refresh the screen
         pygame.display.flip()
+
+        dt = clock.tick(60) / 1000;
+    
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
