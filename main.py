@@ -10,9 +10,14 @@ def main():
     # Get a new instance of a GUI window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     clock = pygame.time.Clock()
     dt = 0.0
 
+    Player.containers = (updatable, drawable)
+    
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # The game loop
@@ -24,8 +29,11 @@ def main():
                 return
 
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+        
+        updatable.update(dt)
+        for sprite in drawable:
+            sprite.draw(screen)
+        
         # Call this last to refresh the screen
         pygame.display.flip()
 
