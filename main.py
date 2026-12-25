@@ -1,7 +1,9 @@
 import pygame
-from logger import log_state
+
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from logger import log_state
 from player import Player
+
 
 def main():
     pygame.init()
@@ -22,18 +24,19 @@ def main():
                 return
 
         screen.fill("black")
-        player.draw(screen)
         player.update(dt)
-
+        player.draw(screen)
         # Call this last to refresh the screen
         pygame.display.flip()
 
-        dt = clock.tick(60) / 1000;
-    
+        dt = clock.tick(60) / 1000
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
 
-# Ensures that the main function is called only when this file is run directly; it won't run if it's imported as a module
+
+# Ensures that the main function is called only when this file is run directly
+# it won't run if it's imported as a module
+
 if __name__ == "__main__":
     main()

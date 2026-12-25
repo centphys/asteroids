@@ -1,6 +1,8 @@
 import pygame
+# import math
+
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED
+from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED
 
 class Player(CircleShape):
     def __init__(self, x, y):
@@ -21,6 +23,18 @@ class Player(CircleShape):
     def rotate(self, dt: float):
         self.rotation += PLAYER_TURN_SPEED * dt
 
+    def move(self, dt: float):
+        #unit_vec = pygame.Vector2(0, 1)
+        
+        rotated_unit_vec = pygame.Vector2(0, 1).rotate(self.rotation)
+        
+        #unit_vec.x = math.cos(((self.rotation + 90) % 360) * (2*math.pi/360))
+        #unit_vec.y = math.sin(((self.rotation + 90) % 360) * (2*math.pi/360))
+
+        self.position += rotated_unit_vec * dt * PLAYER_SPEED
+        #self.position += unit_vec * dt * PLAYER_SPEED
+
+
     def update(self, dt: float):
         keys = pygame.key.get_pressed()
 
@@ -28,3 +42,7 @@ class Player(CircleShape):
             self.rotate(-dt)
         if keys[pygame.K_d]:
             self.rotate(dt)
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(-dt)
